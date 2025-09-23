@@ -1,8 +1,12 @@
 package com.lld.cache.driver;
 
-public class CacheDriver {
+public interface CacheDriver<K, V> {
 
-    public static void main(String[] args) {
+    void add(K key, V value);
 
-    }
+    V get(K key);
+
+    void update(K key, V value);
+
+    void print();
 }

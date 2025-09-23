@@ -2,8 +2,8 @@ package com.lld.cache.lib;
 
 public class DoublyLinkedList<K, V> {
 
-    private DLLNode<K, V> head;
-    private DLLNode<K, V> tail;
+    public DLLNode<K, V> head;
+    public DLLNode<K, V> tail;
 
     public DoublyLinkedList() {
         head = new DLLNode<>(null, null);
@@ -27,8 +27,8 @@ public class DoublyLinkedList<K, V> {
         DLLNode<K, V> nextN = node.next;
         DLLNode<K, V> prevN = node.prev;
 
-        nextN.next = nextN.next.next;
-        prevN.prev = prevN.prev.prev;
+        prevN.next = nextN;
+        nextN.prev = prevN;
 
         node = null;
     }
@@ -45,8 +45,8 @@ public class DoublyLinkedList<K, V> {
             return null;
         }
         DLLNode<K, V> last = tail.prev;
+        DLLNode<K, V> ret = new DLLNode<>(last.key, last.value);
         removeNode(tail.prev);
-        addNode(last.key, last.value);
-        return last;
+        return ret;
     }
 }
